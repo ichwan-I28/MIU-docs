@@ -64,6 +64,12 @@ To see your memories, write:
 
 To change something, just say it: *Change my food memory to: I love noodles.*
 
+Memories get old. Now and then, choose **Tidy my memories** under **+**, or write:
+
+> Tidy my MIU memories. Show me what you would change, and I'll pick.
+
+Claude looks for repeats, contradictions, and things that may no longer be true. It can't see the hidden ones, so check those on the page.
+
 ## Use the page
 
 ```sh
@@ -129,7 +135,7 @@ Two copies of MIU wanted to save at the same moment. Try again.
 
 ## What stays private
 
-- Your memories stay in one file on your Mac. MIU has no server and no account, and sends nothing anywhere by itself. The page and the card load their font from Google. If your folder syncs, for example with iCloud, the file syncs too.
+- Your memories stay in one file on your Mac. MIU has no server and no account. By itself it sends nothing anywhere and downloads nothing; even its font is built in. If your folder syncs, for example with iCloud, the file syncs too.
 - What Claude looks up in MIU becomes part of the chat, like anything you type.
 - Claude can't find, change, or delete a hidden memory through MIU, and isn't told that it exists.
 - Hidden is not encrypted. Anyone, or any app, that can open the file can read all of it. Don't save passwords or secrets.

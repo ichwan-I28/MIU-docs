@@ -65,6 +65,7 @@ To run one test file, build first, then for example: `node --test apps/web/test/
 | The file format | `packages/core/src/format.ts` |
 | Searching | `packages/core/src/search.ts` |
 | Saving | `packages/core/src/store.ts` |
+| The font | `packages/font/src/index.ts` |
 
 ## Rules that keep memories safe
 
@@ -92,7 +93,7 @@ Then read what it changed with `git diff` before you commit. Ask it to explain a
 2. Add an entry at the top of `journal.md`: what was built, what was tested, and what was not.
 3. Run `npm run check` and `npm test`.
 4. Commit and push. GitHub then runs all tests on Linux and keeps the built files for download, under **Actions**.
-5. To test on a Mac at GitHub too, choose **Actions > Check > Run workflow**. Those minutes count ten times, so it doesn't run by itself.
+5. To test on a Mac or on Windows at GitHub too, choose **Actions > Check > Run workflow**. Those minutes count more, ten times on a Mac and twice on Windows, so it doesn't run by itself.
 
 ## Ideas for later
 

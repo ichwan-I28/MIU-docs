@@ -28,7 +28,7 @@ A server can offer three kinds of things. MIU uses all three:
 |---|---|---|
 | **Tool** | Something Claude can do | Find, add, change, or show memories |
 | **Resource** | Something the app can read | The page inside the memory card |
-| **Prompt** | A ready-made message for you to send | Get to know me, Bring what Claude knows |
+| **Prompt** | A ready-made message for you to send | Get to know me, Bring what Claude knows, Tidy my memories |
 
 ## What happens when you ask something
 
