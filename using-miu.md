@@ -176,6 +176,9 @@ Claude decides by itself when to look, and it can miss a moment. Write "check MI
 **`MIU.mcpb` opens in another app, such as VS Code.**
 Run `npm run extension`, or drag the file onto **Settings > Extensions** in Claude.
 
+**`npm install` says "6 vulnerabilities".**
+You can go on. At the time of version 0.7.2, all of them were in the tool that packs `MIU.mcpb`, which runs only while building, and none were in MIU itself. To check that yourself, run `npm audit --omit=dev`. It should say `found 0 vulnerabilities`.
+
 **`zsh: permission denied: /Users/you/Desktop/MIU`**
 The command started with the folder's name. Put `cd` in front of it: `cd ~/Desktop/MIU`.
 
