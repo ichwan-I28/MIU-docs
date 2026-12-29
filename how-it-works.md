@@ -138,7 +138,7 @@ This is a **monorepo**: several small programs in one repository, sharing the sa
 
 **Really hiding a memory.** Hidden memories are removed before anything else happens, in one function called `visible` in `apps/claude-extension/src/server.ts`. Asking for a hidden memory gives exactly the same answer as asking for one that doesn't exist, so even its existence stays secret.
 
-**Searching by meaning.** MIU's search matches words, so "spicy" doesn't find "chili". But Claude understands meaning. So when no word matches and there are 50 memories or fewer, MIU gives Claude the whole list, without the hidden ones, and lets it judge.
+**Searching by meaning.** MIU's search matches words, so "spicy" doesn't find "chili". And a search for "food" doesn't find "Allergic to peanuts", which matters even more. But Claude understands meaning. So with 50 memories or fewer, MIU gives Claude the matches first and then all the others, without the hidden ones, and lets it judge. With more than 50, Claude gets only the matches.
 
 ## Words you will meet
 
