@@ -20,4 +20,4 @@ New to all of this? Start with [How MIU works](how-it-works.md). It explains eve
 
 - MIU is an early personal project, made for Claude on a Mac. Its tests also pass on Windows, but nobody has used it in Claude there yet.
 - **The code is not public yet.** It lives in a private repository, so you need access to it to install MIU. The guides are public because the ideas may help you build something like it.
-- These guides describe version 0.8.
+- These guides describe version 0.7.

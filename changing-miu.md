@@ -85,11 +85,13 @@ Then read what it changed with `git diff` before you commit. Ask it to explain a
 
 ## Release a new version
 
-1. Set the version everywhere at once:
+1. Choose the number, and set it everywhere at once:
 
    ```sh
-   npm version 0.9.0 --workspaces --include-workspace-root --no-git-tag-version
+   npm version 0.7.2 --workspaces --include-workspace-root --no-git-tag-version
    ```
+
+   Raise the last number for fixes and small additions, and the middle one for something clearly new. Below 1.0, a project is early and still changing. There is no hurry to get there.
 
 2. Add an entry at the top of `journal.md`: what was built, what was tested, and what was not.
 3. Run `npm run check` and `npm test`.
