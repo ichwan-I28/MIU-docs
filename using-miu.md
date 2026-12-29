@@ -6,6 +6,7 @@ MIU has two parts. The **extension** lets Claude use your memories. The **page**
 - [Fill it](#fill-it)
 - [Use it in a chat](#use-it-in-a-chat)
 - [Use the page](#use-the-page)
+- [Edit the file yourself](#edit-the-file-yourself)
 - [Use it in Claude Code](#use-it-in-claude-code)
 - [Update it](#update-it)
 - [When something doesn't work](#when-something-doesnt-work)
@@ -95,6 +96,21 @@ When Claude saves something while the page is open, it appears within about two 
 
 In Safari, the page can only open a copy. Your changes don't reach the file until you click **Copy my changes** and paste them into `preferences.json`.
 
+## Edit the file yourself
+
+The file is yours, so you can open `preferences.json` in any text editor. A new memory needs only a topic and a text. MIU fills in the rest:
+
+```json
+{
+  "preferences": [
+    { "topic": "food", "text": "I love noodles" },
+    { "topic": "answers", "text": "Keep it short" }
+  ]
+}
+```
+
+Watch the comma between two memories, and that there is none after the last one. If you make a typo, MIU stops and changes nothing until you fix it. It often tells you which line to look at.
+
 ## Use it in Claude Code
 
 Claude Code is Claude in the Terminal or in an editor such as VS Code. It can use the same memories:
@@ -144,7 +160,7 @@ Run `npm run extension`, or drag the file onto **Settings > Extensions** in Clau
 **`zsh: permission denied: /Users/you/Desktop/MIU`**
 The command started with the folder's name. Put `cd` in front of it: `cd ~/Desktop/MIU`.
 
-**"`preferences.json` can't be read. Fix that file first."**
+**"`preferences.json` can't be read."**
 Someone edited the file by hand and broke its format, often by losing a comma or a quote. MIU stops so that it doesn't overwrite anything. Repair the file in a text editor, or put back an older copy.
 
 **"MIU is busy with another change."**
