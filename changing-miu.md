@@ -50,6 +50,7 @@ A second one to try: change `--blue:#0052ff` in `apps/web/src/style.css` to anot
 | `npm start` | Builds the page and opens it in Chrome |
 | `npm run extension` | Builds the extension and opens it in Claude |
 | `npm run claude-code` | Builds the extension and connects it to Claude Code |
+| `npm run update` | Gets the newest version from GitHub, then does the same as `npm run extension` |
 | `npm run check` | Looks for mistakes in the types. Takes a few seconds |
 | `npm test` | Builds everything and runs all tests |
 | `npm run build` | Only builds |

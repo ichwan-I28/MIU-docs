@@ -134,12 +134,10 @@ To disconnect it, run `claude mcp remove miu -s user`.
 
 ```sh
 cd ~/Desktop/MIU
-git pull
-npm install
-npm run extension
+npm run update
 ```
 
-Click **Install** in Claude, then quit Claude completely with **Cmd+Q** and open it again. Your memories are in your own folder, not inside the extension, so an update doesn't touch them.
+This gets the newest version, builds it, and opens it in Claude. (Before 0.7.1, run `git pull`, `npm install`, and `npm run extension` instead.) Click **Install** in Claude, then quit Claude completely with **Cmd+Q** and open it again. Your memories are in your own folder, not inside the extension, so an update doesn't touch them.
 
 To check which version is running, ask in a new chat: *Which MIU version is this?* Versions before 0.7 can't answer that; then look at MIU's page in Claude's extension settings.
 
