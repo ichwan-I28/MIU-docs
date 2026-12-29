@@ -45,7 +45,11 @@ You can write memories yourself, but talking is faster. In a new chat, try one o
 
 > Remember in MIU: I like short answers with an example.
 
-Claude is told to save only what you agree to. The first two are also ready-made prompts, called **Get to know me** and **Bring what Claude knows**. In the Claude app, look for them under **+** in the chat.
+Later, when you have a minute, let it grow by one:
+
+> Ask me one thing that MIU doesn't know yet.
+
+Claude is told to save only what you agree to. Three of these are also ready-made prompts: **Get to know me**, **Bring what Claude knows**, and **Ask me one thing**. In the Claude app, look for them under **+** in the chat.
 
 Good memories are short, last a long time, and say one thing each. "I like short answers with an example" is better than "Today I want a short answer".
 
