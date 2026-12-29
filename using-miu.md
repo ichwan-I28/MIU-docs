@@ -6,6 +6,7 @@ MIU has two parts. The **extension** lets Claude use your memories. The **page**
 - [Fill it](#fill-it)
 - [Use it in a chat](#use-it-in-a-chat)
 - [Use the page](#use-the-page)
+- [Use it in Claude Code](#use-it-in-claude-code)
 - [Update it](#update-it)
 - [When something doesn't work](#when-something-doesnt-work)
 - [What stays private](#what-stays-private)
@@ -93,6 +94,22 @@ This opens the page in Chrome. Click **Open my memories** and choose your `prefe
 When Claude saves something while the page is open, it appears within about two seconds.
 
 In Safari, the page can only open a copy. Your changes don't reach the file until you click **Copy my changes** and paste them into `preferences.json`.
+
+## Use it in Claude Code
+
+Claude Code is Claude in the Terminal or in an editor such as VS Code. It can use the same memories:
+
+```sh
+npm run claude-code
+```
+
+This works for every project on your computer. Claude Code doesn't show the card, so ask it to list your memories instead. If your memories are not in `Desktop/MIU`, name the folder:
+
+```sh
+MIU_FOLDER=~/Documents/MIU npm run claude-code
+```
+
+To disconnect it, run `claude mcp remove miu -s user`.
 
 ## Update it
 
