@@ -5,6 +5,7 @@ MIU has two parts. The **extension** lets Claude use your memories. The **page**
 - [Install it](#install-it)
 - [Fill it](#fill-it)
 - [Use it in a chat](#use-it-in-a-chat)
+- [Make Claude check MIU every time](#make-claude-check-miu-every-time)
 - [Use the page](#use-the-page)
 - [Edit the file yourself](#edit-the-file-yourself)
 - [Use it in Claude Code](#use-it-in-claude-code)
@@ -73,6 +74,17 @@ Memories get old. Now and then, choose **Tidy my memories** under **+**, or writ
 > Tidy my MIU memories. Show me what you would change, and I'll pick.
 
 Claude looks for repeats, contradictions, and things that may no longer be true. It can't see the hidden ones, so check those on the page.
+
+## Make Claude check MIU every time
+
+Claude decides by itself when to look in MIU, so it can forget. You can turn it into a rule for all your chats:
+
+1. In Claude, click your initials in the lower left, then **Settings > Your Claude**. (In the older layout, this is **Settings > Account**.)
+2. Under **Instructions**, add this:
+
+   > Before you answer anything that depends on my taste, habits, or style, check MIU with find_preferences. Do it even when I don't mention MIU.
+
+Anthropic explains this setting in [Use Claude's personalization features](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features). For Claude Code, put the same sentence in `~/.claude/CLAUDE.md`.
 
 ## Use the page
 
@@ -155,7 +167,7 @@ First ask which version is running; the card needs 0.5 or newer. Then check wher
 Quit Claude with **Cmd+Q**; closing the window is not enough. If the old version is still there, uninstall MIU in Claude's extension settings and install it again.
 
 **Claude doesn't look in MIU.**
-Claude decides by itself when to look, and it can miss a moment. Write "check MIU" in your message. If Claude says it has no such tool, start a new chat.
+Claude decides by itself when to look, and it can miss a moment. Write "check MIU" in your message, or [make it a rule](#make-claude-check-miu-every-time). If Claude says it has no such tool, start a new chat.
 
 **`MIU.mcpb` opens in another app, such as VS Code.**
 Run `npm run extension`, or drag the file onto **Settings > Extensions** in Claude.
