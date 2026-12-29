@@ -132,7 +132,7 @@ This is a **monorepo**: several small programs in one repository, sharing the sa
 
 ## Four problems MIU had to solve
 
-**Two programs saving at once.** Claude can start MIU more than once. In a test, six copies saved 150 memories at the same moment, and 103 were lost, because each copy wrote over the others. Now a copy must take a lock before it saves, like one key for one room. See `Store.change` in `packages/core/src/store.ts`.
+**Two programs saving at once.** Claude can start MIU more than once. In a test, six copies saved 150 memories at the same moment, and 103 were lost, because each copy wrote over the others. Now a copy must take a lock before it saves, like one key for one room. See `Store.change` in `packages/core/src/store.ts`. The page can't see that lock, so just before it saves, it checks whether the file changed. If it did, the page starts again from the newest version.
 
 **A crash in the middle of saving.** MIU never writes directly into your file. It writes a new file next to it, then swaps the two. You have either the old version or the new one, never half of one.
 

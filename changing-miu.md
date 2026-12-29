@@ -88,7 +88,7 @@ Then read what it changed with `git diff` before you commit. Ask it to explain a
 1. Set the version everywhere at once:
 
    ```sh
-   npm version 0.8.0 --workspaces --include-workspace-root --no-git-tag-version
+   npm version 0.9.0 --workspaces --include-workspace-root --no-git-tag-version
    ```
 
 2. Add an entry at the top of `journal.md`: what was built, what was tested, and what was not.

@@ -85,6 +85,7 @@ This opens the page in Chrome. Click **Open my memories** and choose your `prefe
 | To do this | Do this |
 |---|---|
 | Move between memories | Click a dot, or press ← and → |
+| Find one, when you have 10 or more | Type in **Find** at the top. **Esc** shows all again |
 | Change a memory | Click the sentence and type. It saves by itself |
 | Change its topic | Click the topic under the sentence and type |
 | Add one | Click **New** |
@@ -110,6 +111,8 @@ The file is yours, so you can open `preferences.json` in any text editor. A new 
 ```
 
 Watch the comma between two memories, and that there is none after the last one. If you make a typo, MIU stops and changes nothing until you fix it. It often tells you which line to look at.
+
+Anything else you write in the file stays there. `preferences.json` may also be a link to a file in a synced folder; MIU then changes the real file and keeps the link.
 
 ## Use it in Claude Code
 
