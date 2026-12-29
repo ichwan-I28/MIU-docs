@@ -61,10 +61,12 @@ To see your memories, write:
 <img src="images/card.png" width="480" alt="The memory card: one sentence in blue on white, a row of dots, and two buttons, Forget and Hide from Claude">
 
 - Each **dot** is one memory. Click a dot to see it. The newest one opens first, and the card holds up to 30.
+- **Click the sentence** to fix it. **Enter** saves, **Esc** cancels. (Needs 0.7.2.)
+- ← and → move between memories, after you click a dot.
 - **Forget** deletes the memory. It asks once more before it does, because the card can't undo it.
 - **Hide from Claude** keeps the memory for you alone. To show it to Claude again, use the page.
 
-To change something, just say it: *Change my food memory to: I love noodles.*
+To change something, just say it: *Change my food memory to: I love noodles.* If you change your mind in the same chat, say *undo that*.
 
 Memories get old. Now and then, choose **Tidy my memories** under **+**, or write:
 
@@ -153,7 +155,7 @@ First ask which version is running; the card needs 0.5 or newer. Then check wher
 Quit Claude with **Cmd+Q**; closing the window is not enough. If the old version is still there, uninstall MIU in Claude's extension settings and install it again.
 
 **Claude doesn't look in MIU.**
-Write "check MIU" in your message. If Claude says it has no such tool, start a new chat.
+Claude decides by itself when to look, and it can miss a moment. Write "check MIU" in your message. If Claude says it has no such tool, start a new chat.
 
 **`MIU.mcpb` opens in another app, such as VS Code.**
 Run `npm run extension`, or drag the file onto **Settings > Extensions** in Claude.

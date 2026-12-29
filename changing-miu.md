@@ -89,7 +89,7 @@ Then read what it changed with `git diff` before you commit. Ask it to explain a
 1. Choose the number, and set it everywhere at once:
 
    ```sh
-   npm version 0.7.2 --workspaces --include-workspace-root --no-git-tag-version
+   npm version 0.7.3 --workspaces --include-workspace-root --no-git-tag-version
    ```
 
    Raise the last number for fixes and small additions, and the middle one for something clearly new. Below 1.0, a project is early and still changing. There is no hurry to get there.
