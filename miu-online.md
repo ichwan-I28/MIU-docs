@@ -1,6 +1,6 @@
 # MIU online
 
-> **This is new.** It has run on the internet with the real Google sign-in since December 30, 2026, for one person. The Claude app on a Mac is connected to it and shows its memories. The phone app comes next.
+> **This is new.** It has run on the internet with the real Google sign-in since December 30, 2026, for one person. The Claude app on a Mac and on an iPhone show its memories.
 
 MIU online is MIU as an ordinary website. You sign in with Google, connect Claude once, and your memories work on your computer, in a browser, and on your phone. There is nothing to install.
 
