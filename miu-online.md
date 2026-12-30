@@ -1,6 +1,6 @@
 # MIU online
 
-> **This is new.** It has run on the internet with the real Google sign-in since December 30, 2026, for one person. Connecting the Claude app and the phone app comes next.
+> **This is new.** It has run on the internet with the real Google sign-in since December 30, 2026, for one person. The Claude app on a Mac is connected to it and shows its memories. The phone app comes next.
 
 MIU online is MIU as an ordinary website. You sign in with Google, connect Claude once, and your memories work on your computer, in a browser, and on your phone. There is nothing to install.
 
@@ -17,7 +17,7 @@ MIU online is MIU as an ordinary website. You sign in with Google, connect Claud
 
 1. Open the website and click **Sign in with Google**.
 2. Click **Settings** and copy the address under **Connect Claude**.
-3. In Claude, open **Customize > Connectors > Add custom connector**, and paste it. Click **Allow** when MIU asks.
+3. In Claude, open **Customize > Connectors > Add custom connector**, and paste it. Click **Add** without changing the other options, then **Connect**. Click **Allow** when MIU asks.
 
 Then tell Claude: "Interview me for MIU, five short questions."
 
