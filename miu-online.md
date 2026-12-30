@@ -1,36 +1,52 @@
 # MIU online
 
-> **This is new and not in use yet.** It passes its tests on a computer, but it has not run on the internet or with the real Claude phone app. This guide explains the idea and the steps for later.
+> **This is new and not in use yet.** It passes its tests on a computer, but it has not run on the internet, with the real Google sign-in, or with the Claude phone app. This guide explains the idea and the steps for later.
 
-The normal MIU keeps your memories in a file on your Mac. That is the most private way, but your phone can't reach that file. MIU online is a second home for the same memories: a small server that belongs to you.
+MIU online is MIU as an ordinary website. You sign in with Google, connect Claude once, and your memories work on your computer, in a browser, and on your phone. There is nothing to install.
+
+<img src="images/online.png" width="760" alt="Four phone screens in blue on white: signing in with Google, one memory, the question whether Claude may use your memories, and the settings">
+
+- [For someone who uses it](#for-someone-who-uses-it)
+- [Which one do you need?](#which-one-do-you-need)
+- [Look at it first](#look-at-it-first)
+- [Put it online](#put-it-online)
+- [How it keeps people apart](#how-it-keeps-people-apart)
+- [What you should know](#what-you-should-know)
+
+## For someone who uses it
+
+1. Open the website and click **Sign in with Google**.
+2. Click **Settings** and copy the address under **Connect Claude**.
+3. In Claude, open **Customize > Connectors > Add custom connector**, and paste it. Click **Allow** when MIU asks.
+
+Then tell Claude: "Interview me for MIU, five short questions."
+
+On Claude's free plan, you can add one custom connector.
 
 ## Which one do you need?
 
 | | MIU on your Mac | MIU online |
 |---|---|---|
-| Claude on your Mac | Yes | Yes |
+| Setting it up | Terminal and an extension | Sign in with Google |
+| Claude on your computer | Yes | Yes |
 | Claude on your phone and in a browser | No | Yes |
-| Where your memories are | A file on your Mac | Your own Cloudflare account |
-| Who protects them | Your Mac's login | Your MIU password, and Cloudflare |
+| Where your memories are | A file on your Mac | With the person who runs the website, at Cloudflare |
 | Works without internet | The page does | No |
-| Cost | Free | Free, within Cloudflare's free plan |
 
-**Use one of them, not both.** They don't copy changes to each other. With both on, Claude would see two memories that slowly become different.
+**Use one of them, not both.** They don't copy changes to each other. With both on, Claude would see two memories that slowly become different. To move, open **Settings** in MIU online, bring your `preferences.json`, and turn off the extension.
 
 ## Look at it first
 
-This runs MIU online on your own computer. Nothing leaves it.
+This runs MIU online on your own computer. You need the code, which is private for now.
 
 ```sh
 cd ~/Desktop/MIU
 npm run online -- try
 ```
 
-Open the address it shows, and use the password it shows. Press **Ctrl+C** in Terminal to stop.
+Open http://localhost:8787. Instead of Google, you see a page with two people who aren't real. Be one, then sign out and be the other: each has their own memories. Press **Ctrl+C** in Terminal to stop.
 
 It starts empty, so you won't see the memories that Claude already knows. They are safe in your own file. To look at a copy of them here, click **Settings** and bring your `preferences.json`. The copy is gone when you stop.
-
-<img src="images/online.png" width="760" alt="Four phone screens in blue on white: signing in, one memory, the question whether Claude may use your memories, and the settings">
 
 While it runs, you can also connect Claude Code to it. Open a second Terminal window:
 
@@ -39,51 +55,47 @@ claude mcp add --transport http miu-try http://localhost:8787/mcp
 claude mcp login miu-try
 ```
 
-Your browser asks for the password, and then Claude Code is connected. To remove it later, run `claude mcp remove miu-try`. The Claude app can't connect to this one, because it only runs on your computer.
+To remove it later, run `claude mcp remove miu-try`. The Claude app can't connect to this one, because it only runs on your computer.
 
 ## Put it online
 
-You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account.
+One person does this once, for everyone. You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account and a Google account.
 
-1. Run this. The first time, your browser opens so that you can sign in to Cloudflare.
+1. Run this. The first time, your browser opens so that you can sign in to Cloudflare. At the end, you see an address that ends in `workers.dev`. Leave the Terminal window open.
 
    ```sh
    npm run online
    ```
 
-2. Choose a password with at least 12 characters, one that you use nowhere else. A password manager can make one. Until you choose it, MIU lets nobody in.
-3. Open the address that ends in `workers.dev`, and sign in.
-4. Click **Settings**, and bring your `preferences.json`.
-5. In Claude, open **Customize > Connectors > Add custom connector**, and enter the address that Settings shows. It ends in `/mcp`.
-6. A page asks if Claude may use your memories. Check that it says `claude.ai`, and type your password.
-7. Turn off the MIU extension on your Mac, so that Claude has only one memory.
+2. Google has to know your website. Open the [Google Auth Platform](https://console.cloud.google.com/auth/clients), make a project, and click **Get started**. Choose a name and **External**.
+3. Click **Create client** and choose **Web application**. Under **Authorized redirect URIs**, add your `workers.dev` address with `/signed-in` after it.
+4. Google shows a **Client ID** and a **Client secret**. Terminal asks for both. The secret is like a password: give it to nobody, and don't put it in a chat or a screenshot.
+5. Terminal asks who may use MIU. Start with your own Google address. To add friends later, run `npm run online -- settings`.
+6. Open your address and sign in.
 
-On Claude's free plan, you can add one custom connector.
+Cloudflare's free plan is enough for you and a few friends. When it is used up for the day, MIU stops until the next day. It doesn't send a bill.
 
-## How it stays yours
-
-- **Your password** is the only way in. After 5 wrong tries, everyone has to wait, longer each time. Someone who keeps guessing can make you wait too, but they can't get in that way, and you stay signed in where you already are.
-- **Claude gets its own key**, never your password. The way apps do this is called **OAuth**: the app sends you to MIU, you say yes there, and MIU gives the app a key that you can take back.
-- **Only Claude can ask.** Requests from other apps are refused.
-- **Hidden memories** stay hidden from Claude, just like on your Mac.
-- **Leaving is easy.** In Settings, save a copy of your file at any time. **Disconnect everything** signs you out everywhere and ends Claude's access. To change your password, run `npm run online -- password`.
-
-What you should know before you choose it:
-
-- Your memories are then on Cloudflare's computers. Cloudflare encrypts them when it stores them, but MIU itself doesn't add a lock that only you can open.
-- Forgetting is not instant there. Cloudflare can restore this kind of storage to any moment in the past 30 days, so a forgotten memory may still exist in that history for a while.
-- Nobody outside this project has checked the security yet. Don't put anything in it that would hurt you if others read it.
-
-## How it works
+## How it keeps people apart
 
 ```mermaid
 flowchart LR
-    Phone["Claude on your phone"] <--> Anthropic["Claude's servers"]
-    Anthropic <-- "MCP, with a key" --> Worker["MIU online<br/>apps/online"]
-    You((You)) <-- "password" --> Worker
-    Worker <--> Owner[("Your memories<br/>one Durable Object")]
+    A((Ana)) -- "Sign in with Google" --> Worker["MIU online"]
+    B((Ben)) -- "Sign in with Google" --> Worker
+    Claude["Claude, for Ana"] -- "Ana's key" --> Worker
+    Worker <--> AM[("Ana's memories")]
+    Worker <--> BM[("Ben's memories")]
 ```
 
-- A **Worker** is a small program that Cloudflare runs when a request arrives.
-- A **Durable Object** is a place that belongs to one thing, here one person. Only one copy of it runs, so two changes can never cross each other.
-- What Claude can do, the card, and the page come from the same code as on your Mac.
+- **Everyone has their own small database.** Many websites keep everyone in one big table and pick out your rows. Here, the program opens your database and never sees another one while it works for you. On Cloudflare, this is called a **Durable Object**.
+- **Google says who you are.** MIU has no passwords, so nobody can steal them from it.
+- **Claude gets its own key**, for your memories only. The way apps do this is called **OAuth**: the app sends you to MIU, you say yes there, and MIU gives the app a key that you can take back.
+- **Only Claude can ask.** Requests from other apps are refused.
+- **Hidden memories** stay hidden from Claude, just like on your Mac.
+- **Leaving is easy.** In **Settings**, you can save a copy of your file, disconnect everything, or delete your account.
+
+## What you should know
+
+- **The person who runs the website could technically read what is stored.** Cloudflare encrypts it, but not with a key that only you have. MIU says this on its own page too. Don't save passwords or secrets.
+- **Running it for others is a responsibility.** You then keep other people's private information. Many countries have laws about that. Start with yourself and a few friends who know this.
+- **Forgetting is not instant.** Cloudflare can restore this kind of storage to any moment in the past 30 days.
+- **Nobody outside this project has checked the security yet.** That should happen before strangers use it.

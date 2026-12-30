@@ -190,6 +190,7 @@ Two copies of MIU wanted to save at the same moment. Try again.
 
 ## What stays private
 
+- This is about MIU on your Mac. [MIU online](miu-online.md) is different.
 - Your memories stay in one file on your Mac. MIU has no server and no account. By itself it sends nothing anywhere and downloads nothing; even its font is built in. If your folder syncs, for example with iCloud, the file syncs too.
 - What Claude looks up in MIU becomes part of the chat, like anything you type.
 - Claude can't find, change, or delete a hidden memory through MIU, and isn't told that it exists.
