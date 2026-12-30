@@ -28,6 +28,17 @@ npm run online -- try
 
 Open the address it shows, and use the password it shows. Press **Ctrl+C** in Terminal to stop.
 
+<img src="images/online.png" width="760" alt="Four phone screens in blue on white: signing in, one memory, the question whether Claude may use your memories, and the settings">
+
+While it runs, you can also connect Claude Code to it. Open a second Terminal window:
+
+```sh
+claude mcp add --transport http miu-try http://localhost:8787/mcp
+claude mcp login miu-try
+```
+
+Your browser asks for the password, and then Claude Code is connected. To remove it later, run `claude mcp remove miu-try`. The Claude app can't connect to this one, because it only runs on your computer.
+
 ## Put it online
 
 You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account.
@@ -58,6 +69,7 @@ On Claude's free plan, you can add one custom connector.
 What you should know before you choose it:
 
 - Your memories are then on Cloudflare's computers. Cloudflare encrypts them when it stores them, but MIU itself doesn't add a lock that only you can open.
+- Forgetting is not instant there. Cloudflare can restore this kind of storage to any moment in the past 30 days, so a forgotten memory may still exist in that history for a while.
 - Nobody outside this project has checked the security yet. Don't put anything in it that would hurt you if others read it.
 
 ## How it works
