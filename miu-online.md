@@ -28,6 +28,8 @@ npm run online -- try
 
 Open the address it shows, and use the password it shows. Press **Ctrl+C** in Terminal to stop.
 
+It starts empty, so you won't see the memories that Claude already knows. They are safe in your own file. To look at a copy of them here, click **Settings** and bring your `preferences.json`. The copy is gone when you stop.
+
 <img src="images/online.png" width="760" alt="Four phone screens in blue on white: signing in, one memory, the question whether Claude may use your memories, and the settings">
 
 While it runs, you can also connect Claude Code to it. Open a second Terminal window:
