@@ -1,6 +1,6 @@
 # MIU online
 
-> **This is new and not in use yet.** It passes its tests on a computer, but it has not run on the internet, with the real Google sign-in, or with the Claude phone app. This guide explains the idea and the steps for later.
+> **This is new.** It has run on the internet with the real Google sign-in since December 30, 2026, for one person. Connecting the Claude app and the phone app comes next.
 
 MIU online is MIU as an ordinary website. You sign in with Google, connect Claude once, and your memories work on your computer, in a browser, and on your phone. There is nothing to install.
 
@@ -61,7 +61,7 @@ To remove it later, run `claude mcp remove miu-try`. The Claude app can't connec
 
 One person does this once, for everyone. You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account and a Google account.
 
-1. Run this. The first time, your browser opens so that you can sign in to Cloudflare. At the end, you see an address that ends in `workers.dev`. Leave the Terminal window open.
+1. Run this. The first time, your browser opens so that you can sign in to Cloudflare. If it asks for a **workers.dev** name, choose a short one that everyone may see. That becomes a part of your address. At the end, you see the address, and then a question. Leave the Terminal window open.
 
    ```sh
    npm run online
@@ -69,8 +69,8 @@ One person does this once, for everyone. You need a free [Cloudflare](https://da
 
 2. Google has to know your website. Open the [Google Auth Platform](https://console.cloud.google.com/auth/clients), make a project, and click **Get started**. Choose a name and **External**.
 3. Click **Create client** and choose **Web application**. Under **Authorized redirect URIs**, add your `workers.dev` address with `/signed-in` after it.
-4. Google shows a **Client ID** and a **Client secret**. Terminal asks for both. The secret is like a password: give it to nobody, and don't put it in a chat or a screenshot.
-5. Terminal asks who may use MIU. Start with your own Google address. To add friends later, run `npm run online -- settings`.
+4. Google shows a **Client ID** and a **Client secret**. Terminal asks for one after the other, and tells you when you paste the wrong one. The secret is like a password: give it to nobody, and don't put it in a chat or a screenshot.
+5. Terminal asks who may use MIU. Start with your own Google address. To add friends later, run `npm run online -- settings`, press **Enter** at the first two questions, and type the whole list with commas between the addresses.
 6. Open your address and sign in.
 
 Cloudflare's free plan is enough for you and a few friends. When it is used up for the day, MIU stops until the next day. It doesn't send a bill.
