@@ -18,7 +18,7 @@ At the end you should see `fail 0`. If so, everything works on your Mac, and any
 
 Let's make the interview shorter: three questions, not five.
 
-1. Open `apps/claude-extension/src/server.ts` and find `GET_TO_KNOW_ME`.
+1. Open `packages/claude/src/index.ts` and find `GET_TO_KNOW_ME`.
 2. Change `five short questions` to `three short questions`. That text is what Claude reads. You just changed what an AI does by editing a sentence.
 3. Check that nothing broke:
 
@@ -54,6 +54,7 @@ A second one to try: change `--blue:#0052ff` in `apps/web/src/style.css` to anot
 | `npm run check` | Looks for mistakes in the types. Takes a few seconds |
 | `npm test` | Builds everything and runs all tests |
 | `npm run build` | Only builds |
+| `npm run online -- try` | Runs [MIU online](miu-online.md) on your own computer |
 
 To run one test file, build first, then for example: `node --test apps/web/test/page.test.ts`.
 
@@ -61,9 +62,10 @@ To run one test file, build first, then for example: `node --test apps/web/test/
 
 | To change | Open |
 |---|---|
-| What Claude can do, and the texts it reads | `apps/claude-extension/src/server.ts` |
-| The card in the chat | `apps/claude-extension/card/` |
+| What Claude can do, and the texts it reads | `packages/claude/src/index.ts` |
+| The card in the chat | `packages/claude/card/` |
 | The page | `apps/web/src/` |
+| MIU online | `apps/online/src/` |
 | The file format | `packages/core/src/format.ts` |
 | Searching | `packages/core/src/search.ts` |
 | Saving | `packages/core/src/store.ts` |

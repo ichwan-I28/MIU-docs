@@ -12,6 +12,7 @@ MIU keeps your preferences (tastes, habits, how you like answers) in one file on
 |---|---|
 | [Using MIU](using-miu.md) | Installing it, filling it, using it, and fixing common problems |
 | [How MIU works](how-it-works.md) | Understanding MCP and the code, starting from zero |
+| [MIU online](miu-online.md) | The plan for using MIU on your phone. New, not in use yet |
 | [Changing MIU yourself](changing-miu.md) | Making your first change, testing it, and releasing it |
 
 New to all of this? Start with [How MIU works](how-it-works.md). It explains every idea before it uses it.

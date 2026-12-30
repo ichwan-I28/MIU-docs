@@ -115,7 +115,8 @@ A plain file is a choice. You can open it, copy it, move it, or delete it withou
 ```mermaid
 flowchart LR
     Claude["Claude app"] <--> Server["Extension<br/>apps/claude-extension/src"]
-    Claude <--> Card["Card in the chat<br/>apps/claude-extension/card"]
+    Server --- Tools["What Claude can do<br/>packages/claude"]
+    Claude <--> Card["Card in the chat<br/>packages/claude/card"]
     Server <--> Core["Core<br/>packages/core"]
     Core <--> File[("preferences.json")]
     File <--> Page["Page in Chrome<br/>apps/web"]
@@ -124,7 +125,7 @@ flowchart LR
 ```
 
 - **Core** knows the file: its format, how to search it, and how to save it safely. Everything else builds on it.
-- **Extension** is the MCP server. It turns core into tools that Claude can use.
+- **Extension** is the MCP server that runs on your computer. What Claude can do with it is written in `packages/claude`, which turns core into tools.
 - **Card** is a small web page shown inside the chat. It runs in a sealed frame: it can't read your files or open other pages. When you click **Forget**, the card asks the Claude app, the app asks the extension, and the extension changes the file.
 - **Page** is a normal web page. It talks to the file directly through Chrome, after you give it permission. It doesn't need Claude.
 
@@ -136,7 +137,7 @@ This is a **monorepo**: several small programs in one repository, sharing the sa
 
 **A crash in the middle of saving.** MIU never writes directly into your file. It writes a new file next to it, then swaps the two. You have either the old version or the new one, never half of one.
 
-**Really hiding a memory.** Hidden memories are removed before anything else happens, in one function called `visible` in `apps/claude-extension/src/server.ts`. Asking for a hidden memory gives exactly the same answer as asking for one that doesn't exist, so even its existence stays secret.
+**Really hiding a memory.** Hidden memories are removed before anything else happens, in one function called `visible` in `packages/claude/src/index.ts`. Asking for a hidden memory gives exactly the same answer as asking for one that doesn't exist, so even its existence stays secret.
 
 **Searching by meaning.** MIU's search matches words, so "spicy" doesn't find "chili". And a search for "food" doesn't find "Allergic to peanuts", which matters even more. But Claude understands meaning. So with 50 memories or fewer, MIU gives Claude the matches first and then all the others, without the hidden ones, and lets it judge. With more than 50, Claude gets only the matches.
 
