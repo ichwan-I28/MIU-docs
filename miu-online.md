@@ -4,7 +4,7 @@
 
 MIU online is MIU as an ordinary website. You sign in with Google, connect Claude once, and your memories work on your computer, in a browser, and on your phone. There is nothing to install.
 
-<img src="images/online.png" width="760" alt="Four phone screens in blue on white: signing in with Google, one memory, the question whether Claude may use your memories, and the settings">
+<img src="images/online.png" width="760" alt="Four phone screens in blue on white: signing in with Google, connecting Claude, the question whether Claude may use your memories, and one memory">
 
 - [For someone who uses it](#for-someone-who-uses-it)
 - [Which one do you need?](#which-one-do-you-need)
@@ -16,10 +16,14 @@ MIU online is MIU as an ordinary website. You sign in with Google, connect Claud
 ## For someone who uses it
 
 1. Open the website and click **Sign in with Google**.
-2. Click **Settings** and copy the address under **Connect Claude**.
-3. In Claude, open **Customize > Connectors > Add custom connector**, and paste it. Click **Add** without changing the other options, then **Connect**. Click **Allow** when MIU asks.
+2. Click **Open Claude**. Claude asks if you want to add MIU, and everything is filled in. Click **Add**, then **Connect**.
+3. MIU asks if Claude may use your memories. Check that it says `claude.ai`, and click **Allow**.
 
 Then tell Claude: "Interview me for MIU, five short questions."
+
+If the button doesn't work, open **Customize > Connectors > Add custom connector** in Claude, and paste the address that MIU shows under the button. Don't change the other options.
+
+You do this once. After that, Claude on your phone knows your memories too, if you use the same Claude account. **Settings** in MIU shows when Claude was last there.
 
 On Claude's free plan, you can add one custom connector.
 
@@ -72,6 +76,8 @@ One person does this once, for everyone. You need a free [Cloudflare](https://da
 4. Google shows a **Client ID** and a **Client secret**. Terminal asks for one after the other, and tells you when you paste the wrong one. The secret is like a password: give it to nobody, and don't put it in a chat or a screenshot.
 5. Terminal asks who may use MIU. Start with your own Google address. To add friends later, run `npm run online -- settings`, press **Enter** at the first two questions, and type the whole list with commas between the addresses.
 6. Open your address and sign in.
+
+When there is a newer MIU, your website doesn't change by itself. Run `git pull`, `npm install`, and `npm run online` again. It asks nothing this time, and everyone's memories and connections stay.
 
 Cloudflare's free plan is enough for you and a few friends. When it is used up for the day, MIU stops until the next day. It doesn't send a bill.
 
