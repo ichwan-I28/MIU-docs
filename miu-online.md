@@ -48,7 +48,7 @@ cd ~/Desktop/MIU
 npm run online -- try
 ```
 
-Open http://localhost:8787. Instead of Google, you see a page with two people who aren't real. Be one, then sign out and be the other: each has their own memories. Press **Ctrl+C** in Terminal to stop.
+Open http://localhost:8787. Instead of Google, you see a page with two people who aren't real. Be one, then sign out and be the other: each has their own memories. Ana runs this one, so in her **Settings** you can also try inviting a friend. Press **Ctrl+C** in Terminal to stop.
 
 It starts empty, so you won't see the memories that Claude already knows. They are safe in your own file. To look at a copy of them here, click **Settings** and bring your `preferences.json`. The copy is gone when you stop.
 
@@ -74,8 +74,10 @@ One person does this once, for everyone. You need a free [Cloudflare](https://da
 2. Google has to know your website. Open the [Google Auth Platform](https://console.cloud.google.com/auth/clients), make a project, and click **Get started**. Choose a name and **External**.
 3. Click **Create client** and choose **Web application**. Under **Authorized redirect URIs**, add your `workers.dev` address with `/signed-in` after it.
 4. Google shows a **Client ID** and a **Client secret**. Terminal asks for one after the other, and tells you when you paste the wrong one. The secret is like a password: give it to nobody, and don't put it in a chat or a screenshot.
-5. Terminal asks who may use MIU. Start with your own Google address. To add friends later, run `npm run online -- settings`, press **Enter** at the first two questions, and type the whole list with commas between the addresses.
+5. Terminal asks who may use MIU. Type your own Google address. The first address here runs this MIU and can invite others.
 6. Open your address and sign in.
+
+**To invite a friend,** open **Settings** on your website, type your friend's Google address under **Friends**, and click **Invite**. Then send them the address of your website. MIU doesn't send an email. **Remove** ends their access at once. They can still sign in to save a copy of their memories or to delete them.
 
 When there is a newer MIU, your website doesn't change by itself. Run `git pull`, `npm install`, and `npm run online` again. It asks nothing this time, and everyone's memories and connections stay.
 
